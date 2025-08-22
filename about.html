@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+    <title>About</title>
+</head>
+
+<body class="bg-black">
+
+    <!-- NAVBAR -->
+    <div>
+        <nav class="bg-black text-white px-4 py-4 text-sm">
+            <div
+                class="w-[95%] max-w-screen-xl mx-auto flex items-center justify-between rounded-full border border-slate-700 px-4 md:px-8 py-3 bg-black">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0">
+                    <p class="text-xl font-semibold md:order-1">Thulipz</p>
+                </a>
+
+                <!-- Menu Tengah (Desktop) -->
+                <div class="hidden md:flex gap-6">
+                    <a href="index.html" class="hover:text-indigo-400">Home</a>
+                    <a href="gallery.html" class="hover:text-indigo-400">Gallery</a>
+                    <a href="#" class="hover:text-indigo-400">About</a>
+                </div>
+
+                <!-- Tombol Kanan -->
+                <div class="flex items-center gap-3">
+                    <a href="about.html#contact-section"
+                        class="hidden md:inline-block bg-white text-black px-4 py-2 rounded-full font-medium hover:bg-slate-100 transition">
+                        Contact
+                    </a>
+
+                    <!-- Mobile Toggle -->
+                    <button id="menuToggle" class="md:hidden">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobileMenu"
+                class="max-h-0 opacity-0 scale-y-95 overflow-hidden transition-all duration-500 ease-in-out md:hidden px-4 py-0 text-white bg-black rounded-b-2xl w-[95%] mx-auto mt-2 transform">
+
+                <div class="flex flex-col w-full">
+                    <!-- Menu Items -->
+                    <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-2 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+                        href="index.html">Home</a>
+                    <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-2 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+                        href="gallery.html">Gallery</a>
+                    <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-4 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+                        href="#">About</a>
+                </div>
+
+                <!-- Contact button -->
+                <a href="about.html#contact-section"
+                    class="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition block text-center mb-6 mt-2">
+                    Contact
+                </a>
+            </div>
+        </nav>
+
+        <script>
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            let isOpen = false;
+
+            menuToggle?.addEventListener('click', () => {
+                isOpen = !isOpen;
+
+                if (isOpen) {
+                    // Buka menu
+                    mobileMenu.classList.add('py-4');
+                    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+
+                    // Smooth muncul isi
+                    requestAnimationFrame(() => {
+                        mobileMenu.classList.remove('opacity-0', 'scale-y-95');
+                        mobileMenu.classList.add('opacity-100', 'scale-y-100');
+                    });
+                } else {
+                    // Tutup menu dengan transisi lancar
+                    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px'; // biar animasi enak
+
+                    requestAnimationFrame(() => {
+                        mobileMenu.style.maxHeight = '0px';
+                        mobileMenu.classList.remove('opacity-100', 'scale-y-100');
+                        mobileMenu.classList.add('opacity-0', 'scale-y-95');
+                        mobileMenu.classList.remove('py-4');
+                    });
+                }
+            });
+        </script>
+    </div>
+    <!-- END NAVBAR -->
+
+    <!-- BAGIAN JUDUL DAN TOMBOL -->
+    <div class="mt-12 text-white text-center px-4 max-w-screen-lg mx-auto mb-8">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">About Us?</h1>
+
+        <!-- Tombol (Desktop) -->
+        <div class="py-6 hidden md:block mt-4">
+            <a href="https://www.instagram.com/thulippss" target="_blank"
+                class="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 text-white px-5 py-2 rounded-full font-medium hover:opacity-90 transition">
+                Find Us on Instagram
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- BAGIAN PARAGRAF -->
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 text-white text-[10px] md:text-sm text-justify leading-snug px-7 max-w-screen-lg mx-auto">
+
+        <!-- Paragraf Kiri -->
+        <div>
+            <p>
+                Awalnya, semua hanya berawal dari obrolan ringan. Faisal, yang sedang patah hati, mengajak Fakhri dan
+                Rafi untuk muncak. Dari situ, Cantika ikut bergabung, membawa serta sahabatnya, Alika. Lima orang dengan
+                lingkaran pertemanan berbeda, tapi akhirnya dipertemukan dalam satu grup Whatsapp bernama Info-info.
+            </p>
+            <p class="mt-4">
+                Perjalanan Pertama – Gunung Sangar (1 Juli 2025)
+                Rencana sederhana itu menjadi titik awal. Naik ke Sangar bukan hanya soal 1690 mdpl, tapi soal tawa,
+                saling tunggu, dan rasa kebersamaan. Di puncak, kami sadar: ini bukan sekadar trip. Dari sini lahirlah
+                The Tulips.
+            </p>
+
+            <p class="mt-4">
+                Bukan Sekadar Liwetan (16 Juli 2025)
+                Setelah Sangar, kami kumpul di rumah Cantika untuk liwetan. Dari dapur sederhana, tawa, sambal super
+                pedas, sampai UNO dengan muka penuh bedak. Tidak ada yang mewah, tapi justru di situ kami saling
+                mengenal lebih dalam.
+            </p>
+
+            <!-- Tombol (Mobile) -->
+            <div class="block md:hidden mt-6 mb-4 text-center">
+                <a href="https://www.instagram.com/thulippss" target="_blank"
+                    class="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 text-white px-4 py-2 rounded-full font-medium hover:opacity-90 transition text-[10px]">
+                    Find Us on Instagram
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        class="w-3 h-3">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Paragraf Kanan -->
+        <div>
+            <p>
+                Perjalanan Kedua – Gunung Malabar (21 Juli 2025)
+                Malabar jadi langkah berikutnya. Lebih tinggi, lebih panjang, tapi juga lebih berkesan. Di puncak, kami
+                merayakan ulang tahun Cantika dengan kejutan sederhana. Bukan kue atau hadiah yang utama, tapi rasa
+                hangat dari teman yang peduli.
+            </p>
+            <p class="mt-4">
+                Hari-Hari Sederhana (28 Juli 2025)
+                Kami juga sering kumpul tanpa gunung. Dari makan cc-cc-an di rumah Rafi, main UNO, sampai jajan mi ayam
+                bareng. Semua sederhana, tapi selalu terasa istimewa.
+            </p>
+            <p class="mt-4">
+                Siapa Kami?
+                Kami adalah Faisal, Fakhri, Rafi, Cantika, dan Alika. Lima orang dengan latar berbeda, tapi dipersatukan
+                oleh perjalanan. Dari sekadar grup Info-info, tumbuh jadi The Tulips.
+                Bagi kami, ini bukan cuma tentang gunung atau liwetan. Ini tentang menemukan rumah baru dalam sebuah
+                lingkar pertemanan.
+            </p>
+             <p class="mt-4">
+                The Tulips will bloom again. See you next trip. 🌷
+            </p>
+        </div>
+    </div>
+
+    <!-- PEMBATAS ELEGAN -->
+    <div class="py-6 my-12 flex justify-center">
+        <div class="h-px w-[90%] max-w-screen-md bg-gradient-to-r from-white/10 via-white/50 to-white/10"></div>
+    </div>
+
+    <!-- ADMIN CARDS -->
+    <div id="contact-section" class="bg-black px-4 text-white text-center">
+
+        <!-- Judul -->
+        <h2 class="text-base sm:text-lg text-white/80 font-medium">Contact Us</h2>
+        <h1 class="text-2xl sm:text-3xl font-semibold">Meet Our People</h1>
+
+        <!-- Bungkus Grid agar center -->
+        <div class="py-12 flex justify-center">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-6 max-w-screen-xl">
+
+                <!-- Kartu 1 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="fakhri.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">Fakhri</h2>
+                        <p class="text-gray-400">Teknik Informatika</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/ri_zzd" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6281222691478?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 1 End -->
+
+                <!-- Kartu 2 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="faisal.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">Faisal</h2>
+                        <p class="text-gray-400">Work</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/hadiansyahfsl" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6288290018143?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 2 End -->
+
+                <!-- Kartu 3 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="rafi.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">Rafi</h2>
+                        <p class="text-gray-400">Teknik Industri</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/rfajaaa" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6283141424876?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 3 End -->
+
+                <!-- Kartu 4 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="cantika.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">Cantika</h2>
+                        <p class="text-gray-400">Manajemen</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/cantikacitaa" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6281911742059?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 4 End -->
+
+                <!-- Kartu 5 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="alika.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">Alika</h2>
+                        <p class="text-gray-400">Work</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/alikaputriydnt" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6285603406341?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 5 End -->
+
+                <!-- Kartu 6 Start -->
+                <div
+                    class="text-xs sm:text-sm text-white border border-white/20 rounded-lg bg-black w-full sm:w-[180px] md:w-[200px] lg:w-[220px] mx-auto">
+                    <div class="flex flex-col items-center py-8">
+                        <img class="h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover" src="null.jpg"
+                            alt="userImage1">
+                        <h2 class="text-base sm:text-lg mt-3 text-white text-center">~y</h2>
+                        <p class="text-gray-400">Work</p>
+                        <p
+                            class="bg-green-500/20 px-2 py-0.5 rounded-full mt-2 text-xs text-green-400 border border-green-500/30">
+                            Admin
+                        </p>
+                    </div>
+                    <div class="flex items-center divide-x divide-white/20 border-t border-white/10">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-pink-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 8.5A3.5 3.5 0 1112 15.5a3.5 3.5 0 010-7zm5.25-.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">Instagram</span>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/62881023218189?text=Halo%20kak" target="_blank"
+                            class="flex items-center justify-center gap-1 w-1/2 py-3 px-2 hover:text-green-400 transition whitespace-nowrap">
+                            <!-- Hanya tampil di sm ke atas -->
+                            <svg class="hidden sm:block" width="16" height="16" fill="currentColor" viewBox="0 0 32 32">
+                                <path
+                                    d="M16.002 3.2a12.8 12.8 0 0 0-11.2 18.875L3.2 28.8l6.937-1.6A12.8 12.8 0 1 0 16 3.2zm0 23.2c-1.93 0-3.778-.503-5.396-1.457l-.385-.222-4.134.953.889-4.089-.243-.42A10.4 10.4 0 1 1 16 26.4z" />
+                            </svg>
+                            <span class="text-[11px] sm:text-sm">WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kartu 6 End -->
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- END ADMIN CARDS -->
+
+    <!-- FOOTER -->
+    <div>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+            * {
+                font-family: 'Poppins', sans-serif;
+            }
+        </style>
+
+        <div class="mx-auto border-t border-white/50"></div>
+
+        <footer
+            class="flex flex-col md:flex-row items-center justify-between w-full px-6 py-4 text-sm bg-black text-white/70 gap-1 md:gap-0">
+
+            <p class="text-white font-semibold md:order-1">Al.quiet</p>
+
+            <p class="text-center md:text-right md:order-2">
+                Copyright © 2025. All rights reserved.
+            </p>
+
+        </footer>
+    </div>
+    <!-- END FOOTER  -->
+
+</body>
+
+</html>

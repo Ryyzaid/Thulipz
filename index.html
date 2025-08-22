@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <title>Document</title>
+</head>
+
+<body class="bg-black">
+
+  <!-- NAVBAR -->
+  <div>
+    <nav class="bg-black text-white px-4 py-4 text-sm">
+      <div
+        class="w-[95%] max-w-screen-xl mx-auto flex items-center justify-between rounded-full border border-slate-700 px-4 md:px-8 py-3 bg-black">
+
+        <!-- Logo -->
+        <a href="#" class="flex-shrink-0">
+          <p class="text-xl font-semibold md:order-1">Thulipz</p>
+        </a>
+
+        <!-- Menu Tengah (Desktop) -->
+        <div class="hidden md:flex gap-6">
+          <a href="#" class="hover:text-indigo-400">Home</a>
+          <a href="gallery.html" class="hover:text-indigo-400">Gallery</a>
+          <a href="about.html" class="hover:text-indigo-400">About</a>
+        </div>
+
+        <!-- Tombol Kanan -->
+        <div class="flex items-center gap-3">
+          <a href="about.html#contact-section"
+            class="hidden md:inline-block bg-white text-black px-4 py-2 rounded-full font-medium hover:bg-slate-100 transition">
+            Contact
+          </a>
+
+          <!-- Mobile Toggle -->
+          <button id="menuToggle" class="md:hidden">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobileMenu"
+        class="max-h-0 opacity-0 scale-y-95 overflow-hidden transition-all duration-500 ease-in-out md:hidden px-4 py-0 text-white bg-black rounded-b-2xl w-[95%] mx-auto mt-2 transform">
+
+        <div class="flex flex-col w-full">
+          <!-- Menu Items -->
+          <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-2 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+            href="#">Home</a>
+          <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-2 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+            href="gallery.html">Gallery</a>
+          <a class="w-full bg-black text-white py-3 px-5 rounded-xl mb-4 hover:bg-slate-800 active:bg-white active:text-black transition duration-150"
+            href="about.html">About</a>
+        </div>
+
+        <!-- Contact button -->
+        <a href="about.html#contact-section"
+          class="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition block text-center mb-6 mt-2">
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <script>
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      let isOpen = false;
+
+      menuToggle?.addEventListener('click', () => {
+        isOpen = !isOpen;
+
+        if (isOpen) {
+          // Buka menu
+          mobileMenu.classList.add('py-4');
+          mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+
+          // Smooth muncul isi
+          requestAnimationFrame(() => {
+            mobileMenu.classList.remove('opacity-0', 'scale-y-95');
+            mobileMenu.classList.add('opacity-100', 'scale-y-100');
+          });
+        } else {
+          // Tutup menu dengan transisi lancar
+          mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px'; // biar animasi enak
+
+          requestAnimationFrame(() => {
+            mobileMenu.style.maxHeight = '0px';
+            mobileMenu.classList.remove('opacity-100', 'scale-y-100');
+            mobileMenu.classList.add('opacity-0', 'scale-y-95');
+            mobileMenu.classList.remove('py-4');
+          });
+        }
+      });
+    </script>
+  </div>
+  <!-- END NAVBAR -->
+
+  <!-- CALL TO ACTION -->
+  <div class="max-w-5xl mx-2 md:mx-auto p-px rounded-2xl">
+    <div class="flex flex-col items-center justify-center text-center py-12 md:py-16 rounded-[15px] bg-black">
+      <div class="flex items-center justify-center bg-white px-3 py-1.5 shadow gap-1 rounded-full text-xs">
+        <!-- Ikon trusted by experts (jika ada) -->
+      </div>
+      <h2 class="text-4xl md:text-6xl font-semibold mt-3 text-white tracking-wide font-serif">
+        The Thulipz
+      </h2>
+      <p class="text-slate-400 mt-3 max-w-lg max-md:text-sm">
+        Circle yang tidak terduga
+      </p>
+
+      <a href="gallery.html"
+        class="bg-gradient-to-r from-purple-600 to-blue-500 text-white text-sm px-5 py-2.5 rounded-xl font-medium mt-4 hover:scale-105 active:scale-95 transition-all duration-300">
+        Liat foto foto random kami kuy
+        <span>➔</span>
+      </a>
+    </div>
+  </div>
+  <!-- END CALL TO ACTION -->
+
+  <!-- IMAGE GALLERY -->
+  <div class="flex flex-col items-center space-y-6 px-4 py-1">
+    <!-- Gambar utama dengan glow putih -->
+    <div class="relative w-full max-w-screen-md px-4 sm:px-6 md:px-8">
+      <!-- Glow efek di belakang gambar utama -->
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-full bg-white opacity-40 blur-[100px] rounded-xl z-0 pointer-events-none">
+      </div>
+
+      <!-- Rasio tetap landscape -->
+      <div class="aspect-[4/3] relative z-10 rounded-lg overflow-hidden shadow-xl">
+        <img id="main-image" src="Thulipz1.jpg" class="w-full h-full object-cover" alt="Main Image">
+      </div>
+    </div>
+
+
+   
+
+
+    <script>
+      document.getElementById('thumbnail-container').addEventListener('click', function (e) {
+        if (e.target.classList.contains('thumb')) {
+          document.getElementById('main-image').src = e.target.src;
+        }
+      });
+    </script>
+  </div>
+  <!-- END IMAGE GALLERY -->
+
+  <!-- FOOTER -->
+  <div>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+      * {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+
+    <!-- Divider -->
+    <div class="mx-auto border-t border-white/50"></div>
+
+    <!-- Footer -->
+    <footer
+      class="flex flex-col md:flex-row items-center justify-between w-full px-6 py-4 text-sm bg-black text-white/70 gap-1 md:gap-0">
+
+      <!-- Toko (mobile: atas, desktop: kiri) -->
+      <p class="text-white font-semibold md:order-1">Thulipz</p>
+
+      <!-- Copyright (mobile: bawah, desktop: kanan) -->
+      <p class="text-center md:text-right md:order-2">
+        Copyright © 2025. All rights reserved.
+      </p>
+
+    </footer>
+  </div>
+  <!-- END FOOTER  -->
+
+</body>
+
+</html>
